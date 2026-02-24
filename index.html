@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshedha | CS Engineering Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Pages Container */
+        .pages-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        /* Individual Pages */
+        .page {
+            height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Tech-themed gradients */
+        #page1 {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        }
+
+        #page2 {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        #page3 {
+            background: linear-gradient(135deg, #1b1b2f 0%, #162447 50%, #1f4068 100%);
+        }
+
+        #page4 {
+            background: linear-gradient(135deg, #200122 0%, #2a1b3d 50%, #342056 100%);
+        }
+
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(0, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 0 10px cyan;
+        }
+
+        .nav-dot:hover, .nav-dot.active {
+            background: cyan;
+            transform: scale(1.3);
+            box-shadow: 0 0 30px cyan;
+        }
+
+        /* Navigation Labels */
+        .nav-labels {
+            position: fixed;
+            right: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .nav-label {
+            color: cyan;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.3s ease;
+            text-align: right;
+            text-shadow: 0 0 10px cyan;
+        }
+
+        .nav-label.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* Page 1 - Harshedha's Profile */
+        .profile-card {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 1px solid cyan;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+        }
+
+        .name-title {
+            font-size: 4em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px cyan;
+            font-family: 'Courier New', monospace;
+        }
+
+        .degree-badge {
+            background: rgba(0, 255, 255, 0.2);
+            padding: 10px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 20px 0;
+            border: 2px solid cyan;
+            font-size: 1.2em;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid cyan;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+        }
+
+        .contact-item:hover {
+            background: cyan;
+            color: black;
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px cyan;
+        }
+
+        .profile-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border-left: 5px solid cyan;
+            text-align: left;
+        }
+
+        /* Page 2 - Skills (Now with clickable skill links) */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .skills-category {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid cyan;
+        }
+
+        .category-title {
+            color: cyan;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            font-family: 'Courier New', monospace;
+            border-bottom: 2px solid cyan;
+            padding-bottom: 10px;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid cyan;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+            display: inline-block;
+        }
+
+        .skill-tag:hover {
+            background: cyan;
+            color: black;
+            transform: scale(1.1);
+            box-shadow: 0 0 30px cyan;
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 1px solid cyan;
+        }
+
+        .language-name {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .language-level {
+            color: cyan;
+            font-size: 0.9em;
+        }
+
+        /* Page 3 - Projects & Internship */
+        .project-card {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 1px solid cyan;
+            text-align: left;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 40px cyan;
+        }
+
+        .project-title {
+            color: cyan;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            background: rgba(0, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            border: 1px solid cyan;
+        }
+
+        .internship-card {
+            background: rgba(0, 255, 255, 0.1);
+            border-left: 5px solid cyan;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+
+        /* Page 4 - Contact (No References) */
+        .education-card {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px auto;
+            border: 1px solid cyan;
+            max-width: 500px;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .action-button {
+            background: transparent;
+            border: 2px solid cyan;
+            color: cyan;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .action-button:hover {
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 30px cyan;
+            transform: translateY(-5px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px cyan; }
+            to { text-shadow: 0 0 40px cyan, 0 0 60px blue; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .name-title { font-size: 2.5em; }
+            .skills-container { grid-template-columns: 1fr; }
+            .contact-info { flex-direction: column; align-items: center; }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: cyan;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid cyan;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-20px); }
+        }
+
+        /* Matrix Rain Effect */
+        .matrix-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.05;
+            font-family: 'Courier New', monospace;
+            color: cyan;
+            overflow: hidden;
+        }
+
+        /* Skills Page (New Page for Skill Details) */
+        .skill-detail-page {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 30px;
+            border: 2px solid cyan;
+            box-shadow: 0 0 50px cyan;
+        }
+
+        .skill-detail-title {
+            font-size: 3em;
+            color: cyan;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .skill-detail-icon {
+            font-size: 5em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .skill-detail-description {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: transparent;
+            border: 2px solid cyan;
+            color: cyan;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .back-button:hover {
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 30px cyan;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="goToPage(0)"></div>
+        <div class="nav-dot" onclick="goToPage(1)"></div>
+        <div class="nav-dot" onclick="goToPage(2)"></div>
+        <div class="nav-dot" onclick="goToPage(3)"></div>
+    </div>
+
+    <div class="nav-labels">
+        <div class="nav-label active">HARSHEDHA</div>
+        <div class="nav-label">SKILLS</div>
+        <div class="nav-label">PROJECTS</div>
+        <div class="nav-label">CONTACT</div>
+    </div>
+
+    <!-- Pages Container -->
+    <div class="pages-container" id="pagesContainer">
+        <!-- Page 1 - Profile -->
+        <section class="page" id="page1">
+            <div class="content-container">
+                <div class="profile-card">
+                    <h1 class="name-title">HARSHEDHA V</h1>
+                    <div class="degree-badge">🎓 B.E. Computer Science & Engineering</div>
+                    <div class="degree-badge" style="background: rgba(255, 165, 0, 0.2); border-color: orange;">Panimalar Engineering College</div>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item" onclick="copyToClipboard('+91913893484177')">
+                            📞 +91 8939484177
+                        </div>
+                        <div class="contact-item" onclick="copyToClipboard('harshedhavenkatesan@gmail.com')">
+                            ✉️ harshedhavenkatesan@gmail.com
+                        </div>
+                        <div class="contact-item" onclick="openLocation()">
+                            📍 Chennai, India
+                        </div>
+                    </div>
+
+                    <div class="profile-text">
+                        <strong style="color: cyan;">PROFILE</strong><br>
+                        I am a dedicated and hardworking student with a basic foundation in programming 
+                        and a strong interest in learning new technologies. I am eager to improve my skills, 
+                        gain practical experience, and grow through real-world opportunities.
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator" onclick="scrollToNext()">
+                ▼ Scroll to Skills
+            </div>
+        </section>
+
+        <!-- Page 2 - Skills (Clickable Links) -->
+        <section class="page" id="page2">
+            <div class="content-container">
+                <h2 class="category-title" style="text-align: center; border: none; font-size: 2.5em;">TECHNICAL SKILLS</h2>
+                <p style="color: cyan; margin-bottom: 20px;">👇 Click on any skill to see detailed information</p>
+                
+                <div class="skills-container">
+                    <!-- Programming Skills -->
+                    <div class="skills-category">
+                        <h3 class="category-title">💻 Programming</h3>
+                        <div class="skill-items">
+                            <a href="#" class="skill-tag" onclick="openSkillPage('C++', '💻')">C++</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Python', '🐍')">Python</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Java', '☕')">Java</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Data Structures', '📊')">Data Structures</a>
+                        </div>
+                    </div>
+
+                    <!-- Web Technologies -->
+                    <div class="skills-category">
+                        <h3 class="category-title">🌐 Web Technologies</h3>
+                        <div class="skill-items">
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Frontend Development', '🎨')">Frontend Development</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Responsive UI', '📱')">Responsive UI</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Full Stack', '⚡')">Full Stack</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('HTML/CSS', '🌐')">HTML/CSS</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('JavaScript', 'JS')">JavaScript</a>
+                        </div>
+                    </div>
+
+                    <!-- Soft Skills -->
+                    <div class="skills-category">
+                        <h3 class="category-title">🤝 Soft Skills</h3>
+                        <div class="skill-items">
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Strategic Planning', '📋')">Strategic Planning</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Problem Solving', '🧩')">Problem Solving</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Creative Thinking', '💡')">Creative Thinking</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Data Analysis', '📊')">Data Analysis</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Teamwork', '👥')">Teamwork</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Adaptability', '🔄')">Adaptability</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Negotiation', '🤝')">Negotiation</a>
+                            <a href="#" class="skill-tag" onclick="openSkillPage('Crisis Management', '⚡')">Crisis Management</a>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="skills-category">
+                        <h3 class="category-title">🗣️ Languages</h3>
+                        <div class="language-item" onclick="openSkillPage('English', '🇬🇧')">
+                            <span class="language-name">English</span>
+                            <span class="language-level">Professional Working</span>
+                        </div>
+                        <div class="language-item" onclick="openSkillPage('Tamil', '🇮🇳')">
+                            <span class="language-name">Tamil</span>
+                            <span class="language-level">Native</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 3 - Projects & Internship -->
+        <section class="page" id="page3">
+            <div class="content-container">
+                <h2 class="category-title" style="text-align: center; border: none;">FEATURED WORK</h2>
+
+                <!-- AI Project -->
+                <div class="project-card" onclick="openProject('AI Resume Filter')">
+                    <div class="project-title">🤖 AI-Based Bias Free Resume Filtering System</div>
+                    <p style="margin: 15px 0; line-height: 1.6;">
+                       AI-Based Resume Filtering System – Developed a system to
+automatically screen and rank resumes using Python and machine
+learning.
+Implemented NLP techniques to extract skills, experience, and
+keywords from resumes for intelligent matching with job
+requirements.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Machine Learning</span>
+                        <span class="tech-badge">NLP</span>
+                        <span class="tech-badge">AI</span>
+                    </div>
+                </div>
+
+                <!-- Internship -->
+                <div class="internship-card">
+                    <h3 style="color: cyan; font-size: 1.8em;">📘 Full Stack Development Internship</h3>
+                    <p style="margin: 15px 0; font-size: 1.1em;">
+                        Completed a Full Stack Development internship, where I mainly worked on the frontend, 
+                        creating user-friendly and responsive web pages. Gained practical experience working on 
+                        real projects, improving my coding skills, teamwork, and understanding of real-world 
+                        software development.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Frontend</span>
+                        <span class="tech-badge">Responsive Design</span>
+                        <span class="tech-badge">Team Collaboration</span>
+                    </div>
+                </div>
+
+                <!-- Additional Project -->
+                <div class="project-card" style="opacity: 0.8;" onclick="showMoreProjects()">
+                    <div class="project-title">🔜 More Projects Coming Soon</div>
+                    <p>Currently working on exciting new projects to showcase my skills</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 4 - Contact (No References) -->
+        <section class="page" id="page4">
+            <div class="content-container">
+                <h2 class="category-title" style="text-align: center; border: none;">GET IN TOUCH</h2>
+
+                <div class="contact-grid">
+                    <!-- Education -->
+                    <div class="education-card">
+                        <h3 style="color: cyan; font-size: 2em; margin-bottom: 20px;">🎓 Education</h3>
+                        <div style="font-size: 1.3em; margin-bottom: 10px;">Bachelor of Engineering</div>
+                        <div style="color: cyan; font-size: 1.2em;">Computer Science and Engineering</div>
+                        <div style="margin-top: 15px; font-size: 1.1em;">Panimalar Engineering College</div>
+                        <div style="margin-top: 15px; color: #888;">Chennai, India</div>
+                    </div>
+
+                    <!-- Quick Contact -->
+                    <div class="education-card">
+                        <h3 style="color: cyan; font-size: 2em; margin-bottom: 20px;">📬 Quick Contact</h3>
+                        <div class="contact-item" style="margin: 15px 0;" onclick="copyToClipboard('+91913893484177')">
+                            📞 +91 8939484177
+                        </div>
+                        <div class="contact-item" style="margin: 15px 0;" onclick="copyToClipboard('harshedhavenkatesan@gmail.com')">
+                            ✉️ harshedhavenkatesan@gmail.com
+                        </div>
+                        <div class="contact-item" style="margin: 15px 0;" onclick="openLocation()">
+                            📍 Chennai, India
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="margin-top: 40px;">
+                    <a href="#" class="action-button" onclick="sendEmail()">📧 Send Email</a>
+                    <a href="#" class="action-button" onclick="downloadResume()">📄 Download Resume</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Your details from resume
+        const name = "Harshedha V";
+        const phone = "+91913893484177";
+        const email = "harshedhavenkatesan@gmail.com";
+        const location = "Chennai, India";
+        const website = "www.harshedha.com";
+
+        // Function to open skill in new page with detailed information
+        function openSkillPage(skillName, icon) {
+            // Create a new window
+            const skillWindow = window.open('', '_blank', 'width=800,height=600');
+            
+            // Get detailed description based on skill
+            let description = getSkillDescription(skillName);
+            
+            // Write the new page content
+            skillWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>${skillName} - Skill Details</title>
+                    <style>
+                        body {
+                            margin: 0;
+                            padding: 20px;
+                            font-family: 'Segoe UI', sans-serif;
+                            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+                            color: white;
+                            min-height: 100vh;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                        }
+                        .container {
+                            max-width: 800px;
+                            width: 90%;
+                            background: rgba(0, 0, 0, 0.7);
+                            backdrop-filter: blur(10px);
+                            border: 2px solid cyan;
+                            border-radius: 30px;
+                            padding: 50px;
+                            box-shadow: 0 0 50px cyan;
+                            text-align: center;
+                        }
+                        .icon {
+                            font-size: 6em;
+                            margin-bottom: 20px;
+                            filter: drop-shadow(0 0 20px cyan);
+                        }
+                        h1 {
+                            font-size: 3.5em;
+                            color: cyan;
+                            margin-bottom: 30px;
+                            font-family: 'Courier New', monospace;
+                        }
+                        .description {
+                            font-size: 1.3em;
+                            line-height: 1.8;
+                            margin-bottom: 40px;
+                            text-align: left;
+                            background: rgba(0, 255, 255, 0.1);
+                            padding: 30px;
+                            border-radius: 20px;
+                            border-left: 5px solid cyan;
+                        }
+                        .back-btn {
+                            display: inline-block;
+                            padding: 15px 40px;
+                            background: transparent;
+                            border: 2px solid cyan;
+                            color: cyan;
+                            text-decoration: none;
+                            border-radius: 50px;
+                            font-size: 1.2em;
+                            transition: all 0.3s ease;
+                            cursor: pointer;
+                        }
+                        .back-btn:hover {
+                            background: cyan;
+                            color: black;
+                            box-shadow: 0 0 30px cyan;
+                            transform: translateY(-5px);
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
+                        <div class="icon">${icon}</div>
+                        <h1>${skillName}</h1>
+                        <div class="description">
+                            ${description}
+                        </div>
+                        <button class="back-btn" onclick="window.close()">← Close Window</button>
+                    </div>
+                </body>
+                </html>
+            `);
+            
+            // Prevent default link behavior
+            return false;
+        }
+
+        // Function to get detailed description for each skill
+        function getSkillDescription(skillName) {
+            const descriptions = {
+                'C++': 'I have strong proficiency in C++ programming with expertise in object-oriented programming, STL libraries, and algorithm implementation. Used C++ for competitive programming and building efficient applications.',
+                
+                'Python': 'Experienced in Python programming for various applications including web development, data analysis, and machine learning. Used Python extensively in my AI-based resume filtering project.',
+                
+                'Java': 'Skilled in Java programming with understanding of OOP concepts, multithreading, and collection framework. Built several console-based applications using Java.',
+                
+                'Data Structures': 'Strong understanding of fundamental data structures including arrays, linked lists, trees, graphs, and hash tables. Proficient in algorithm analysis and optimization.',
+                
+                'Frontend Development': 'Experienced in creating responsive and interactive user interfaces using modern frontend technologies. Focus on user experience and clean design.',
+                
+                'Responsive UI': 'Skilled in building websites that work seamlessly across all devices - mobile, tablet, and desktop. Implemented mobile-first design principles.',
+                
+                'Full Stack': 'Knowledge of both frontend and backend development. Completed Full Stack internship where I worked on complete web applications.',
+                
+                'HTML/CSS': 'Proficient in creating structured, semantic HTML and modern CSS including Flexbox, Grid, and animations. Built multiple responsive websites.',
+                
+                'JavaScript': 'Strong JavaScript skills including ES6+ features, DOM manipulation, and asynchronous programming. Used in various web projects.',
+                
+                'Strategic Planning': 'Ability to plan and execute projects effectively, setting clear goals and milestones. Experienced in project planning and time management.',
+                
+                'Problem Solving': 'Strong analytical and problem-solving skills. Experienced in breaking down complex problems into manageable solutions.',
+                
+                'Creative Thinking': 'Innovative approach to challenges, thinking outside the box to find unique solutions. Applied creativity in project development.',
+                
+                'Data Analysis': 'Ability to analyze data and extract meaningful insights. Used in AI project for processing resume data.',
+                
+                'Teamwork': 'Excellent collaboration skills, experienced in working with teams on projects. Good communication and coordination abilities.',
+                
+                'Adaptability': 'Quick learner, able to adapt to new technologies and environments. Always eager to learn and grow.',
+                
+                'Negotiation': 'Good negotiation and communication skills, able to find common ground and reach agreements.',
+                
+                'Crisis Management': 'Ability to stay calm under pressure and handle unexpected situations effectively. Problem-solving in critical situations.',
+                
+                'English': 'Professional working proficiency in English. Excellent communication skills, both written and verbal. Able to work in international environments.',
+                
+                'Tamil': 'Native speaker of Tamil with complete fluency. Excellent command over the language for professional and personal communication.'
+            };
+            
+            return descriptions[skillName] || `Detailed information about ${skillName} skill. I have developed this skill through coursework, projects, and practical experience.`;
+        }
+
+        // Page navigation
+        function goToPage(index) {
+            const container = document.getElementById('pagesContainer');
+            container.scrollTo({
+                top: index * window.innerHeight,
+                behavior: 'smooth'
+            });
+            updateActiveDot(index);
+        }
+
+        function scrollToNext() {
+            const container = document.getElementById('pagesContainer');
+            const currentPage = Math.round(container.scrollTop / window.innerHeight);
+            if (currentPage < 3) {
+                goToPage(currentPage + 1);
+            }
+        }
+
+        function updateActiveDot(index) {
+            document.querySelectorAll('.nav-dot, .nav-label').forEach((el, i) => {
+                if (Math.floor(i/2) === index) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+        }
+
+        // Scroll spy
+        document.getElementById('pagesContainer').addEventListener('scroll', () => {
+            const scrollTop = document.getElementById('pagesContainer').scrollTop;
+            const pageHeight = window.innerHeight;
+            const currentPage = Math.round(scrollTop / pageHeight);
+            updateActiveDot(currentPage);
+        });
+
+        // Interactive functions
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert(`📋 Copied: ${text}`);
+            });
+        }
+
+        function openProject(project) {
+            alert(`🚀 Opening ${project} project details!\n\nThis AI-based project uses Python and Machine Learning to automatically screen and rank resumes based on job requirements.`);
+        }
+
+        function showMoreProjects() {
+            alert("📚 I'm working on more projects! Check back soon.");
+        }
+
+        function downloadResume() {
+            alert("📄 Resume download started!");
+        }
+
+        function sendEmail() {
+            window.location.href = `mailto:${email}`;
+        }
+
+        function openLocation() {
+            alert(`📍 Location: ${location}`);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const container = document.getElementById('pagesContainer');
+            const currentPage = Math.round(container.scrollTop / window.innerHeight);
+            
+            if (e.key === 'ArrowDown' && currentPage < 3) {
+                goToPage(currentPage + 1);
+            } else if (e.key === 'ArrowUp' && currentPage > 0) {
+                goToPage(currentPage - 1);
+            }
+        });
+
+        // Prevent default link behavior for all skill links
+        document.querySelectorAll('.skill-tag').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+            });
+        });
+
+        // Typing animation for name
+        let i = 0;
+        function typeWriter() {
+            const nameElement = document.querySelector('.name-title');
+            const fullName = "HARSHEDHA V";
+            if (i < fullName.length) {
+                nameElement.innerHTML = fullName.substring(0, i + 1);
+                i++;
+                setTimeout(typeWriter, 150);
+            }
+        }
+
+        // Matrix rain effect
+        function createMatrixRain() {
+            const matrixBg = document.createElement('div');
+            matrixBg.className = 'matrix-bg';
+            document.body.appendChild(matrixBg);
+
+            for (let i = 0; i < 50; i++) {
+                const span = document.createElement('span');
+                span.style.position = 'absolute';
+                span.style.left = Math.random() * 100 + '%';
+                span.style.animation = `float ${Math.random() * 10 + 5}s linear infinite`;
+                span.innerHTML = Math.random() > 0.5 ? '1' : '0';
+                matrixBg.appendChild(span);
+            }
+        }
+
+        // Start animations on load
+        window.onload = () => {
+            typeWriter();
+            createMatrixRain();
+        };
+    </script>
+</body>
+</html>
